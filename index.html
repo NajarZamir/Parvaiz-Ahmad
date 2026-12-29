@@ -40,4 +40,36 @@ footer{background:#0b3729;color:#d9e3dc;text-align:center;padding:28px;font-size
 <script>
 document.getElementById('send').onclick=()=>{const m=`Hello Sir, I am ${document.getElementById('n').value}. I want to join ${document.getElementById('s').value} classes.`;window.open('https://wa.me/919596430407?text='+encodeURIComponent(m),'_blank')};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});document.querySelectorAll('.r').forEach(e=>io.observe(e));
-</script></body></html>
+</script><style>
+header{position:relative;isolation:isolate;background:linear-gradient(125deg,#0b3729,#13684c,#0f4d3a,#08291f);background-size:300% 300%;animation:flow 12s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+header::before,header::after{content:"";position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;background:#f2c66240;filter:blur(80px);top:-80px;left:-60px;animation:orb 9s ease-in-out infinite alternate}
+header::after{background:#7fd1a840;top:auto;left:auto;bottom:-120px;right:-40px;animation-delay:-4s}
+@keyframes orb{to{translate:90px 60px;scale:1.25}}
+header .w>div>*{animation:up .8s both}header .w>div>:nth-child(2){animation-delay:.1s}header .w>div>:nth-child(3){animation-delay:.2s}header .w>div>:nth-child(4){animation-delay:.3s}header .w>div>:nth-child(n+5){animation-delay:.45s}
+@keyframes up{from{opacity:0;translate:0 30px}}
+#photo{animation:float 5s ease-in-out infinite;box-shadow:0 30px 70px #0008}
+@keyframes float{50%{translate:0 -16px}}
+.badge{box-shadow:0 0 0 0 #f2c662;animation:up .8s both,pulse 2s 1s infinite!important}@keyframes pulse{70%{box-shadow:0 0 0 12px #f2c66200}100%{box-shadow:0 0 0 0 #f2c66200}}
+.slogan{background:linear-gradient(90deg,#f2c662,#fff4cf,#f2c662);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.tick{overflow:hidden;background:#f2c662;padding:13px 0;font:700 17px Fraunces,serif;white-space:nowrap}
+.tick div{display:inline-block;animation:run 22s linear infinite}@keyframes run{to{translate:-50% 0}}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;z-index:20;background:linear-gradient(90deg,#c9952b,#2fa375);transform-origin:left;transform:scaleX(0)}
+.r .card,.r .chips span{opacity:0;translate:0 30px;transition:opacity .6s,translate .6s,box-shadow .3s,scale .3s,background-color .3s,color .3s}
+.r.in .card,.r.in .chips span{opacity:1;translate:none}
+.card:hover{scale:1.03;box-shadow:0 22px 44px #0f4d3a30}
+.card i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#0f4d3a,#2fa375);color:#f2c662!important;transition:rotate .5s}.card:hover i{rotate:360deg}
+.chips span:hover{background:#0f4d3a;color:#f2c662}
+.btn{transition:.3s;box-shadow:0 10px 26px #c9952b55}.btn:hover{translate:0 -4px;scale:1.04}
+@media(prefers-reduced-motion:reduce){.r .card,.r .chips span{opacity:1;translate:none}}
+</style>
+<div id="bar"></div>
+<script>
+document.querySelectorAll('.r .grid,.r .chips').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=i*.1+'s'));
+document.querySelectorAll('.card,.chips span').forEach(c=>c.addEventListener('transitionend',()=>c.style.transitionDelay='0s'));
+const t=document.createElement('div');t.className='tick';t.setAttribute('aria-hidden','true');
+t.innerHTML='<div>'+'Microeconomics ✦ Macroeconomics ✦ Indian Economy ✦ Study smart, Score high ✦ '.repeat(6)+'</div>';
+document.querySelector('header').after(t);
+addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('bar').style.transform=`scaleX(${d.scrollTop/(d.scrollHeight-d.clientHeight)})`},{passive:true});
+</script>
+</body></html>
